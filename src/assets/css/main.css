@@ -4,17 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme {
-  --color-github-dark: #0d1117;
-  --color-github-light: #161b22;
-  --color-github-text: #c9d1d9;
-
-  --color-github-green-100: #0e4429;
-  --color-github-green-200: #006d32;
-  --color-github-green-300: #26a641;
-  --color-github-green-400: #39d353;
-}
-
 /*
   The default border color has changed to `currentcolor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
@@ -32,8 +21,6 @@
     border-color: var(--color-gray-200, currentcolor);
   }
 }
-
-/* Add Your Custom CSS Here */
 
 body{
 overflow-x: hidden;
@@ -296,71 +283,6 @@ html.dark .logo {
     transform: scale(0.75);
     box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
   }
-}
-
-
-/* Chart Skills */
-
-.chart-wrapper {
-  max-width: 800px;
-  margin: 0 auto;
-  background: #1e293b;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-}
-
-.chart-header {
-  margin-bottom: 20px;
-  color: #e2e8f0;
-}
-
-.chart-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin: 0 0 4px 0;
-}
-
-.chart-subtitle {
-  font-size: 0.875rem;
-  color: #94a3b8;
-  margin: 0;
-}
-
-.chart-container {
-  position: relative;
-  height: 300px;
-  margin-bottom: 16px;
-}
-
-.legend-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  padding: 4px 8px;
-  background: #2d3748;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  color: #e2e8f0;
-  transition: all 0.2s;
-}
-
-.legend-item:hover {
-  background: #374151;
-  transform: translateY(-1px);
-}
-
-.legend-color {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  margin-right: 8px;
 }
 
 .gradient-text{

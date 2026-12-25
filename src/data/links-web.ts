@@ -1,7 +1,5 @@
 export const links = {
-  domain: "https://leynier.dev/",
   github: "https://github.com/leynier",
-  username: "leynierdev",
   telegram: "https://t.me/leynier",
   instagram: "https://www.instagram.com/leynierdev/",
   linkedin: "https://www.linkedin.com/in/leynier",

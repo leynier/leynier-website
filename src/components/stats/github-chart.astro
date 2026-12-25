@@ -14,10 +14,6 @@ const moreLabel = t("More", "Más", t(Astro));
         id="contributionGraph"
         class="w-full"
       ></canvas>
-      <div
-        id="tooltip"
-        class="absolute bg-gray-100 text-neutral-800 dark:bg-gray-700 dark:text-white p-2 rounded-sm hidden">
-      </div>
     </div>
     <div
       class="flex justify-end items-center mt-6 text-sm text-neutral-800 dark:text-gray-400">
@@ -50,14 +46,6 @@ const moreLabel = t("More", "Más", t(Astro));
     contributions: Array<Contribution>;
   }
 
-  interface CellData {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-    contribution: Contribution;
-  }
-
   const init = async (locale: string) => {
     const canvas = document.getElementById(
       "contributionGraph"
@@ -69,10 +57,6 @@ const moreLabel = t("More", "Más", t(Astro));
     if (!ctx) {
       return;
     }
-    const tooltip = document.getElementById("tooltip");
-    if (!tooltip) {
-      return;
-    }
 
     const cellSize = 10;
     const cellGap = 2;
@@ -82,10 +66,10 @@ const moreLabel = t("More", "Más", t(Astro));
     canvas.width = (cellSize + cellGap) * weekCount + 30;
     canvas.height = (cellSize + cellGap) * dayCount + 20;
 
-    let darkMode = localStorage.getItem("dark_mode") === "true";
-    let colorLevels = darkMode
-      ? ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
-      : ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"];
+    const getColorLevels = () =>
+      localStorage.getItem("dark_mode") === "true"
+        ? ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
+        : ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"];
 
     async function fetchGitHubData(username: string): Promise<Response> {
       const response = await fetch(
@@ -97,17 +81,13 @@ const moreLabel = t("More", "Más", t(Astro));
       return response.json();
     }
 
-    function drawContributionGraph(
-      contributionData: Contribution[]
-    ): CellData[] {
-      if (!ctx || !canvas || !tooltip) {
-        return [];
+    function drawContributionGraph(contributionData: Contribution[]) {
+      if (!ctx || !canvas) {
+        return;
       }
+      const colorLevels = getColorLevels();
       ctx.fillStyle = "transparent";
       ctx.fillRect(0, 0, canvas?.width, canvas?.height);
-
-      const canvasRect = canvas.getBoundingClientRect();
-      const cellDataArray: CellData[] = [];
 
       contributionData.forEach((day, index) => {
         const week = Math.floor(index / 7);
@@ -118,16 +98,6 @@ const moreLabel = t("More", "Más", t(Astro));
 
         ctx.fillStyle = colorLevels[day.level];
         ctx.fillRect(x, y, cellSize, cellSize);
-
-        const absoluteX = canvasRect.left + x;
-        const absoluteY = canvasRect.top + y;
-        cellDataArray.push({
-          x: absoluteX,
-          y: absoluteY,
-          width: cellSize,
-          height: cellSize,
-          contribution: day,
-        });
       });
 
       const months = contributionData
@@ -150,53 +120,15 @@ const moreLabel = t("More", "Más", t(Astro));
         const y = (index * 2 + 1) * (cellSize + cellGap) + cellSize + 20;
         ctx.fillText(day, 5, y);
       });
-
-      console.log(cellDataArray);
-      return cellDataArray;
-    }
-
-    function showTooltip(event: MouseEvent, cellData: CellData[]) {
-      if (!canvas || !tooltip) {
-        return;
-      }
-      const mouseX = event.clientX;
-      const mouseY = event.clientY;
-      const cell = cellData.find((cell) => {
-        return (
-          mouseX >= cell.x &&
-          mouseX <= cell.x + cell.width &&
-          mouseY >= cell.y &&
-          mouseY <= cell.y + cell.height
-        );
-      });
-      if (cell) {
-        tooltip.innerHTML = `${new Date(cell.contribution.date).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}: ${cell.contribution.count} contribuciones`;
-        tooltip.style.left = `${event.clientX + 10}px`;
-        tooltip.style.top = `${event.clientY + 10}px`;
-        tooltip.classList.remove("hidden");
-      } else {
-        hideTooltip();
-      }
-    }
-
-    function hideTooltip() {
-      if (!tooltip) {
-        return;
-      }
-      tooltip.classList.add("hidden");
     }
 
     const username = "leynier";
     try {
       const data = await fetchGitHubData(username);
-      const cellData = drawContributionGraph(data.contributions);
+      drawContributionGraph(data.contributions);
 
       const updateColorLevels = () => {
         setTimeout(() => {
-          darkMode = localStorage.getItem("dark_mode") === "true";
-          colorLevels = darkMode
-            ? ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
-            : ["#ebedf0", "#c6e48b", "#7bc96f", "#239a3b", "#196127"];
           drawContributionGraph(data.contributions);
         }, 500);
       };
@@ -213,10 +145,6 @@ const moreLabel = t("More", "Más", t(Astro));
       // - The tooltip sometimes appears off-screen
       //
       // Until these issues are resolved, tooltips cannot be displayed
-      // canvas.addEventListener("mousemove", (event) =>
-      //   showTooltip(event, cellData)
-      // );
-      // canvas.addEventListener("mouseout", hideTooltip);
     } catch (error) {
       console.error("Error:", error);
     }
