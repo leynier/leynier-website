@@ -46,13 +46,5 @@ export const AllPostsDataSchema = z.object({
   }),
 })
 
-export const PostDataSchema = z.object({
-  publication: z.object({
-    title: z.string(),
-    post: PostSchema,
-  }),
-})
-
 export type Post = z.infer<typeof PostSchema>
 export type AllPostsData = z.infer<typeof AllPostsDataSchema>
-export type PostData = z.infer<typeof PostDataSchema>

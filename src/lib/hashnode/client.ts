@@ -23,10 +23,6 @@ interface RssDocument {
   };
 }
 
-export const getHashnodeUrl = (slug: string): string => {
-  return `/posts/${slug}`;
-};
-
 const toPost = (item: RssItem): Post => {
   const content = item["content:encoded"] ?? "";
   const description = item.description ?? "";
@@ -83,8 +79,8 @@ export const getAllPosts = async (): Promise<AllPostsData> => {
         },
       },
     };
-  } catch {
-    console.warn("Unable to load Hashnode posts; continuing without them.");
+  } catch (error) {
+    console.warn("Unable to load Hashnode posts; continuing without them.", error);
     return {
       publication: {
         title: "",

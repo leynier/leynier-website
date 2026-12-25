@@ -8,8 +8,8 @@ Welcome to Leynier Gutiérrez González's personal website repository! This webs
 * **Responsive Design with Tailwind CSS** 🎨: A beautiful and adaptive user experience across all devices, built with Tailwind CSS's utility-first approach.
 * **Multilingual Support (i18n)** 🌐: Available in Spanish and English to cater to a broader audience.
 * **TypeScript** ✅: Enhancing code quality and maintainability with static typing.
-* **Dynamic Animations** ✨: Engaging user experiences with smooth GSAP animations.
-* **GraphQL Integration** ⚡: Efficient data fetching for dynamic content.
+* **Dynamic Animations** ✨: Engaging user experiences with smooth CSS animations.
+* **Blog Posts from RSS** ⚡: Posts are loaded from the Hashnode feed at build time.
 * **Markdown Content** 📝: Easy content management for blog posts or projects.
 
 ## Installation 🛠️

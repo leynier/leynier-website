@@ -133,20 +133,12 @@ const url = relativeUrl
 
     <script is:inline>
       if (typeof Storage !== "undefined") {
-        if (
-          localStorage.getItem("dark_mode") &&
-          localStorage.getItem("dark_mode") == "true"
-        ) {
+        if (localStorage.getItem("dark_mode") == "true") {
           document.documentElement.classList.add("dark");
         }
       }
     </script>
 
-    <style>
-      .prose img {
-        border-radius: 20px;
-      }
-    </style>
     <link
       rel="icon"
       type="image/x-icon"
