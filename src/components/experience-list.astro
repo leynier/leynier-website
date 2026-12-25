@@ -1,0 +1,30 @@
+---
+import type experiencesData from "../data/experiences.json";
+import { t } from "../lib/utils/il8n";
+import ExperienceItem from "./experience-item.astro";
+
+interface Props {
+  experiences: typeof experiencesData;
+}
+
+const { experiences } = Astro.props;
+---
+
+<div class="px-5 py-10">
+  {
+    experiences.map((experience) => (
+      <div class="pb-10 border-l border-gray-200 dark:border-neutral-700">
+        <ExperienceItem
+          startDate={experience.startDate}
+          endDate={experience.endDate}
+          role={t(experience.role, t(Astro))}
+          institution={t(experience.institution, t(Astro))}
+          description={t(experience.description, t(Astro))}
+          tags={t(experience.tags, t(Astro))}
+          url={experience.url}
+          logo={experience.logo}
+        />
+      </div>
+    ))
+  }
+</div>

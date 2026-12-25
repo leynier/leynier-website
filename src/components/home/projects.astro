@@ -4,7 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { getProjectsCollectionName } from "../../lib/utils/get-projects-collection-name";
 import { t } from "../../lib/utils/il8n";
 import Button from "../button.astro";
-import Project from "../project.astro";
+import ProjectGrid from "../project-grid.astro";
 
 const title = t("Highlighted Projects", "Proyectos Destacados", t(Astro));
 
@@ -21,23 +21,10 @@ const projects = (await getCollection(collection)).sort((a, b) => a.data.order -
     class="text-2xl font-bold leading-10 tracking-tight text-neutral-900 dark:text-neutral-100">
     {title}
   </h2>
-  <div
-    class="grid items-stretch w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-7 mt-7">
-    {
-      projects
-        .filter((project) => project.data.highlighted)
-        .map((project) => {
-          return (
-            <Project
-              slug={project.id}
-              title={project.data.title}
-              subtitle={project.data.subtitle}
-              image={project.data.image}
-              tags={project.data.tags}
-            />
-          );
-        })
-    }
+  <div class="mt-7">
+    <ProjectGrid
+      projects={projects.filter((project) => project.data.highlighted)}
+    />
   </div>
 
   <div class="flex items-center justify-center w-full py-5">

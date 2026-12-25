@@ -12,17 +12,7 @@ export function getStaticPaths() {
 
 const { currentLocale } = Astro;
 
-const services = servicesData
-  .sort((a, b) => a.order - b.order)
-  .map((s) => ({
-    title: s.title.english,
-    titleEs: s.title.spanish,
-    description: s.description.english,
-    descriptionEs: s.description.spanish,
-    icon: s.icon,
-    tags: s.tags,
-    color: s.color,
-  }));
+const services = servicesData.sort((a, b) => a.order - b.order);
 ---
 
 <Layout title={t("Services", "Servicios", currentLocale)}>
@@ -41,9 +31,7 @@ const services = servicesData
         services.map((service) => (
           <ServiceCard
             title={service.title}
-            titleEs={service.titleEs}
             description={service.description}
-            descriptionEs={service.descriptionEs}
             icon={service.icon}
             tags={service.tags}
             color={service.color}
