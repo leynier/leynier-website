@@ -22,7 +22,7 @@ const { project } = Astro.props;
   description={project.data.subtitle}
   cover={project.data.image}
   relativeUrl={getRelativeLocaleUrl(
-    t(Astro) || "en",
+    t(Astro),
     `/projects/${project.id}`
   )}>
   <main
