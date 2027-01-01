@@ -13,11 +13,11 @@
 		"@astrojs/check": "^0.9.12",
 		"@tailwindcss/typography": "^0.5.20",
 		"@tailwindcss/vite": "^4.3.5",
-		"astro": "7.4.13",
+		"astro": "7.5.3",
 		"tailwindcss": "^4.3.5",
-		"typescript": "6.0.3"
+		"typescript": "7.1.2"
 	},
 	"dependencies": {
-		"fast-xml-parser": "^5.12.1"
+		"fast-xml-parser": "^5.12.2"
 	}
 }
